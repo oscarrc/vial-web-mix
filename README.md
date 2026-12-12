@@ -47,20 +47,20 @@ The screenshots show a simulated MIX connection.
 
 ## Development
 
-Use Node.js 24 and a Chromium browser with WebHID support.
+Use Node.js 24, the pnpm version in `package.json`, and a Chromium browser with WebHID support.
 
 ```sh
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 Open the localhost URL printed by Vite. To verify the standalone app, run:
 
 ```sh
-npm run lint
-npm test
-npx playwright install chromium
-npm run test:browser
+pnpm run lint
+pnpm test
+pnpm exec playwright install chromium
+pnpm run test:browser
 ```
 
 The browser suite uses simulated keyboards and saves screenshots under
