@@ -1,0 +1,508 @@
+[
+  {
+    "name": "enabled",
+    "group": "Pointer",
+    "title": "Trackpad enabled",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Sensor only; mapped mouse buttons remain usable."
+  },
+  {
+    "name": "speed",
+    "group": "Pointer",
+    "title": "Pointer speed (%)",
+    "min": 25,
+    "max": 300,
+    "default": 100,
+    "enhanced": 100,
+    "choices": null,
+    "tooltip": "Software gain; 100% is 1024 units across the sensor."
+  },
+  {
+    "name": "sensitivity",
+    "group": "Pointer",
+    "title": "Touch sensitivity",
+    "min": 0,
+    "max": 3,
+    "default": 3,
+    "enhanced": 3,
+    "choices": [
+      "Most sensitive (1x)",
+      "High (2x)",
+      "Normal (3x)",
+      "Low (4x)"
+    ],
+    "tooltip": "Discrete Cirque ADC attenuation; contact is reset on change."
+  },
+  {
+    "name": "acceleration",
+    "group": "Pointer",
+    "title": "Acceleration strength",
+    "min": 0,
+    "max": 4,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": "Integer gain increases with sample displacement."
+  },
+  {
+    "name": "smoothing",
+    "group": "Pointer",
+    "title": "Smoothing strength",
+    "min": 0,
+    "max": 4,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": "Optional fixed-point exponential velocity filter."
+  },
+  {
+    "name": "deadzone",
+    "group": "Pointer",
+    "title": "Motion dead zone (coordinate units)",
+    "min": 0,
+    "max": 50,
+    "default": 0,
+    "enhanced": 2,
+    "choices": null,
+    "tooltip": "Displacement accumulates until this threshold; slow motion is retained."
+  },
+  {
+    "name": "rotation",
+    "group": "Pointer",
+    "title": "Rotation",
+    "min": 0,
+    "max": 3,
+    "default": 0,
+    "enhanced": 0,
+    "choices": [
+      "0°",
+      "90°",
+      "180°",
+      "270°"
+    ],
+    "tooltip": "Zones follow the transformed coordinates; top is screen up."
+  },
+  {
+    "name": "invert_x",
+    "group": "Pointer",
+    "title": "Invert X",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "invert_y",
+    "group": "Pointer",
+    "title": "Invert Y",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "typing",
+    "group": "Typing protection",
+    "title": "Disable while typing",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Suppress sensor actions after ordinary typing; active dragging is protected."
+  },
+  {
+    "name": "typing_delay",
+    "group": "Typing protection",
+    "title": "Reactivation delay (ms)",
+    "min": 0,
+    "max": 1000,
+    "default": 150,
+    "enhanced": 150,
+    "choices": null,
+    "tooltip": "Shared last-typing clock; modifiers and mouse keys are excluded."
+  },
+  {
+    "name": "tap",
+    "group": "Clicking",
+    "title": "Tap to click",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Keyboard mouse buttons are independent."
+  },
+  {
+    "name": "left",
+    "group": "Clicking",
+    "title": "Left click enabled",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Area outside right and middle zones."
+  },
+  {
+    "name": "right",
+    "group": "Clicking",
+    "title": "Right click enabled",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "right_zone",
+    "group": "Clicking",
+    "title": "Right click position",
+    "min": 0,
+    "max": 5,
+    "default": 1,
+    "enhanced": 1,
+    "choices": [
+      "Upper left",
+      "Upper right",
+      "Lower left",
+      "Lower right",
+      "Left edge",
+      "Right edge"
+    ],
+    "tooltip": ""
+  },
+  {
+    "name": "right_size",
+    "group": "Clicking",
+    "title": "Right click zone (%)",
+    "min": 5,
+    "max": 45,
+    "default": 25,
+    "enhanced": 25,
+    "choices": null,
+    "tooltip": "Percentage of the bounding square width and height."
+  },
+  {
+    "name": "middle",
+    "group": "Clicking",
+    "title": "Middle click enabled",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "middle_zone",
+    "group": "Clicking",
+    "title": "Middle click position",
+    "min": 0,
+    "max": 5,
+    "default": 0,
+    "enhanced": 0,
+    "choices": [
+      "Upper left",
+      "Upper right",
+      "Lower left",
+      "Lower right",
+      "Left edge",
+      "Right edge"
+    ],
+    "tooltip": ""
+  },
+  {
+    "name": "middle_size",
+    "group": "Clicking",
+    "title": "Middle click zone (%)",
+    "min": 5,
+    "max": 45,
+    "default": 25,
+    "enhanced": 25,
+    "choices": null,
+    "tooltip": "Overlapping enabled click zones are rejected."
+  },
+  {
+    "name": "tap_ms",
+    "group": "Clicking",
+    "title": "Maximum tap duration (ms)",
+    "min": 30,
+    "max": 500,
+    "default": 180,
+    "enhanced": 180,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "tap_move",
+    "group": "Clicking",
+    "title": "Maximum tap movement (units)",
+    "min": 0,
+    "max": 100,
+    "default": 20,
+    "enhanced": 20,
+    "choices": null,
+    "tooltip": "Maximum distance from touchdown in normalized 0–1024 coordinates."
+  },
+  {
+    "name": "pressure",
+    "group": "Clicking",
+    "title": "Minimum contact Z",
+    "min": 0,
+    "max": 63,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": "Software threshold on sensor Z (0–63); not a physical pressure measurement."
+  },
+  {
+    "name": "double_ms",
+    "group": "Clicking",
+    "title": "Double-tap interval (ms)",
+    "min": 50,
+    "max": 500,
+    "default": 250,
+    "enhanced": 250,
+    "choices": null,
+    "tooltip": "Maximum gap before a second contact starts dragging. Operating-system double-click timing is unchanged."
+  },
+  {
+    "name": "drag",
+    "group": "Clicking",
+    "title": "Double tap and hold to drag",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Second touch holds the previous tap button until finger lift."
+  },
+  {
+    "name": "precision",
+    "group": "Precision",
+    "title": "Held precision speed (%)",
+    "min": 10,
+    "max": 100,
+    "default": 25,
+    "enhanced": 25,
+    "choices": null,
+    "tooltip": "Fraction of normal speed; assign Precision Mode in User keycodes."
+  },
+  {
+    "name": "scroll",
+    "group": "Scrolling",
+    "title": "Scrolling enabled",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "scroll_mode",
+    "group": "Scrolling",
+    "title": "Scroll zone",
+    "min": 0,
+    "max": 3,
+    "default": 1,
+    "enhanced": 2,
+    "choices": [
+      "Disabled",
+      "Outer ring",
+      "Left edge",
+      "Right edge"
+    ],
+    "tooltip": "Movement in this zone cancels taps and pointer movement."
+  },
+  {
+    "name": "scroll_speed",
+    "group": "Scrolling",
+    "title": "Scroll speed (%)",
+    "min": 25,
+    "max": 300,
+    "default": 100,
+    "enhanced": 100,
+    "choices": null,
+    "tooltip": "32 normalized movement units per wheel detent at 100%."
+  },
+  {
+    "name": "scroll_width",
+    "group": "Scrolling",
+    "title": "Scroll zone width (%)",
+    "min": 5,
+    "max": 40,
+    "default": 15,
+    "enhanced": 15,
+    "choices": null,
+    "tooltip": "Ring width is a percentage of radius; edges use full width."
+  },
+  {
+    "name": "natural",
+    "group": "Scrolling",
+    "title": "Natural scrolling",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "horizontal",
+    "group": "Scrolling",
+    "title": "Horizontal temporary scrolling",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": "Only held Scroll Mode converts X movement to horizontal scroll."
+  },
+  {
+    "name": "scroll_accel",
+    "group": "Scrolling",
+    "title": "Scroll acceleration strength",
+    "min": 0,
+    "max": 4,
+    "default": 0,
+    "enhanced": 0,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "auto",
+    "group": "Automatic Mouse Layer",
+    "title": "Automatic Mouse Layer enabled",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Does not change key assignments."
+  },
+  {
+    "name": "layer",
+    "group": "Automatic Mouse Layer",
+    "title": "Target layer",
+    "min": 1,
+    "max": 15,
+    "default": 4,
+    "enhanced": 4,
+    "choices": null,
+    "tooltip": "Any of the fifteen non-base dynamic layers."
+  },
+  {
+    "name": "trigger",
+    "group": "Automatic Mouse Layer",
+    "title": "Activation trigger",
+    "min": 0,
+    "max": 2,
+    "default": 0,
+    "enhanced": 0,
+    "choices": [
+      "Pointer movement",
+      "Finger touchdown",
+      "Movement or touchdown"
+    ],
+    "tooltip": ""
+  },
+  {
+    "name": "timeout",
+    "group": "Automatic Mouse Layer",
+    "title": "Inactivity timeout (ms)",
+    "min": 100,
+    "max": 2000,
+    "default": 500,
+    "enhanced": 500,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "auto_delay",
+    "group": "Automatic Mouse Layer",
+    "title": "Typing protection delay (ms)",
+    "min": 0,
+    "max": 1000,
+    "default": 150,
+    "enhanced": 150,
+    "choices": null,
+    "tooltip": "Uses the same typing clock as pointer suppression."
+  },
+  {
+    "name": "threshold",
+    "group": "Automatic Mouse Layer",
+    "title": "Movement threshold (units)",
+    "min": 0,
+    "max": 200,
+    "default": 10,
+    "enhanced": 10,
+    "choices": null,
+    "tooltip": "Accumulated absolute pointer displacement; zero triggers on any movement."
+  },
+  {
+    "name": "debounce",
+    "group": "Automatic Mouse Layer",
+    "title": "Activation debounce (ms)",
+    "min": 0,
+    "max": 100,
+    "default": 25,
+    "enhanced": 25,
+    "choices": null,
+    "tooltip": ""
+  },
+  {
+    "name": "keep_touch",
+    "group": "Automatic Mouse Layer",
+    "title": "Keep active while touching",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Keeps an already activated layer active; does not activate a movement trigger."
+  },
+  {
+    "name": "keep_drag",
+    "group": "Automatic Mouse Layer",
+    "title": "Keep active while dragging",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "Mapped held mouse buttons always protect the layer."
+  },
+  {
+    "name": "cancel_key",
+    "group": "Automatic Mouse Layer",
+    "title": "Deactivate on ordinary keypress",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "enhanced": 1,
+    "choices": null,
+    "tooltip": "The keypress is still processed; mouse-mapped keys cannot reveal typing intent."
+  },
+  {
+    "name": "base_mask",
+    "group": "Automatic Mouse Layer",
+    "title": "Allowed base layers (bit mask)",
+    "min": 1,
+    "max": 65535,
+    "default": 65535,
+    "enhanced": 65535,
+    "choices": null,
+    "tooltip": "Bit N permits default layer N; 65535 permits all sixteen."
+  }
+]
