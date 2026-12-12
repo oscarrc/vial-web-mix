@@ -220,9 +220,9 @@ function App() {
 
   const brand = <span className="brand"><strong>MIX</strong><span>Configurator</span></span>
   const footer = <footer className="site-footer">
-    <span>Made with <Heart size={12} role="img" aria-label="love" /> by <a href="https://oscarrc.me/">Oscar R.C.</a></span>
+    <span>Made with <Heart size={12} role="img" aria-label="love" /> by <a href="https://oscarrc.me/" target="_blank" rel="noopener">Oscar R.C.</a></span>
     <span className="footer-separator" aria-hidden="true" />
-    <span>MIX keyboard by <a href="https://cubekb.com/">Cubekb studio</a></span>
+    <span>MIX keyboard by <a href="https://cubekb.com/" target="_blank" rel="noopener">Cubekb studio</a></span>
   </footer>
   const connectionError = session.kind === 'idle' ? session.reason ?? message : ''
 

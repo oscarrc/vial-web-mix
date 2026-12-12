@@ -161,6 +161,7 @@ test('keymap edits work while locked and protected settings require physical unl
   const credits = page.getByRole('contentinfo')
   await expect(credits.getByRole('link', { name: 'Oscar R.C.' })).toHaveAttribute('href', 'https://oscarrc.me/')
   await expect(credits.getByRole('link', { name: 'Cubekb studio' })).toHaveAttribute('href', 'https://cubekb.com/')
+  for (const link of await credits.getByRole('link').all()) await expect(link).toHaveAttribute('target', '_blank')
   await expect(page.getByRole('navigation', { name: 'Configurator' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Connect keyboard' }).click()
   await expect(page.getByText('Connected', { exact: true })).toBeVisible()
