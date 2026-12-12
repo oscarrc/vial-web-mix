@@ -11,6 +11,13 @@ USB, choose **Connect keyboard**, and select it in the device picker. Everyday
 key and roller assignments can be saved while locked. Protected actions and
 settings require the keyboard's physical Vial unlock combination.
 
+## Install and use offline
+
+Open the app once while online. Choose **Install app** when your browser offers
+it. You can reopen the cached app or launch it from your desktop offline. The
+keyboard still connects over USB, and configuration uses the same WebHID
+permissions as it does online.
+
 ## Features
 
 ### Keymap

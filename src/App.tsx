@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   Activity, ArrowDownToLine, ArrowUpFromLine, Cable, ChevronDown, Command, Fingerprint, Heart,
-  Keyboard, Layers3, LockKeyhole, Mouse, MousePointer2, Search, Settings2, UnlockKeyhole, X,
+  Keyboard, Layers3, LockKeyhole, Mouse, MousePointer2, Search, Settings2, UnlockKeyhole, Unplug, X,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -25,6 +25,8 @@ type Session =
   | { kind: 'connecting' }
   | { kind: 'ready'; device: VialDevice; lock: UnlockStatus }
 
+type InstallIntent = Event & { prompt(): Promise<unknown> }
+
 const tools = [
   { id: 'keymap', label: 'Keymap', icon: Keyboard },
   { id: 'trackpad', label: 'Trackpad', icon: Mouse },
@@ -43,6 +45,7 @@ function errorMessage(error: unknown) {
 
 function App() {
   const [session, setSession] = useState<Session>({ kind: 'idle' })
+  const [installIntent, setInstallIntent] = useState<InstallIntent | null>(null)
   const [page, setPage] = useState<Page>('keymap')
   const [showAdvanced, setShowAdvanced] = useState(false)
   const [layer, setLayer] = useState(0)
@@ -81,6 +84,28 @@ function App() {
 
   function displayCode(value: number) {
     return device?.info.customKeycodes[value - 0x7e00]?.shortName.replace(/\n/g, ' ') ?? labelKeycode(value)
+  }
+
+  useEffect(() => {
+    function onInstallIntent(event: Event) {
+      if (!('prompt' in event) || typeof event.prompt !== 'function') return
+      event.preventDefault()
+      setInstallIntent(event as InstallIntent)
+    }
+    function onInstalled() { setInstallIntent(null) }
+    window.addEventListener('beforeinstallprompt', onInstallIntent)
+    window.addEventListener('appinstalled', onInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onInstallIntent)
+      window.removeEventListener('appinstalled', onInstalled)
+    }
+  }, [])
+
+  async function installApp() {
+    if (!installIntent) return
+    setInstallIntent(null)
+    try { await installIntent.prompt() }
+    catch { setMessage('Could not open the install prompt. Try the browser’s install menu.') }
   }
 
   useEffect(() => {
@@ -217,6 +242,10 @@ function App() {
   }
 
   const brand = <span className="brand"><strong>MIX</strong><span>Configurator</span></span>
+  const installButton = installIntent && <Button variant="outline" size="sm" disabled={busy || session.kind === 'connecting'}
+    onClick={() => void installApp()}>
+    <ArrowDownToLine />Install app
+  </Button>
   const footer = <footer className="site-footer">
     <span>Made with <Heart size={12} role="img" aria-label="love" /> by <a href="https://oscarrc.me/" target="_blank" rel="noopener">Oscar R.C.</a></span>
     <span className="footer-separator" aria-hidden="true" />
@@ -226,7 +255,7 @@ function App() {
 
   if (!device) return (
     <div className="app-shell connection-shell">
-      <header className="site-header"><div className="site-header-inner">{brand}</div></header>
+      <header className="site-header"><div className="site-header-inner">{brand}{installButton}</div></header>
       <main className="connection-screen" aria-busy={session.kind === 'connecting'}>
         <div className="connection-content">
           <div className="connection-symbol" aria-hidden="true"><Cable size={25} strokeWidth={1.5} /></div>
@@ -266,6 +295,7 @@ function App() {
           </button>
           </nav>
           <div className="header-controls">
+            {installButton}
             <span className="connection-status"><i />Connected</span>
             <Button variant="outline" size="sm" disabled={busy} onClick={() => {
               if (!unlocked) void unlock()
@@ -274,14 +304,14 @@ function App() {
                 setSession({ kind: 'ready', device, lock: await device.getUnlockStatus() })
               })
             }}>{unlocked ? <UnlockKeyhole /> : <LockKeyhole />}{unlocked ? 'Lock' : unlocking ? 'Resume unlock' : 'Unlock'}</Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Disconnect keyboard" title="Disconnect keyboard" disabled={busy}
+            <Button variant="outline" size="sm" disabled={busy}
               onClick={() => void perform(async () => {
                 await device.close()
                 ++requestId.current
                 setSession({ kind: 'idle' })
                 setDeviceKeys(null)
                 setRestoreFile(null)
-              })}><X /></Button>
+              })}><Unplug />Disconnect</Button>
           </div>
         </div>
         {showAdvanced && <nav className="secondary-nav" aria-label="Advanced editors">

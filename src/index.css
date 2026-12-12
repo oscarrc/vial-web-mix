@@ -69,11 +69,11 @@ code, kbd, .code-input, .layer-picker button { font-family: var(--font-mono); }
 .nav-item.nav-active { background: var(--amber-surface); color: var(--amber); }
 .nav-item:disabled { opacity: .55; }
 .header-controls, .page-actions { display: flex; align-items: center; gap: 7px; }
-.header-controls { justify-self: end; }
+.header-controls { justify-self: end; justify-content: flex-end; flex-wrap: wrap; }
 .connection-status { display: inline-flex; gap: 6px; align-items: center; color: var(--muted-foreground); font-size: 11px; font-weight: 700; padding-inline: 5px; }
 .connection-status i { border-radius: 50%; background: #93c8a9; width: 6px; height: 6px; }
 
-.connection-shell .site-header-inner { display: flex; }
+.connection-shell .site-header-inner { display: flex; justify-content: space-between; }
 .connection-screen { display: grid; flex: 1; place-items: center; padding: 24px var(--gutter); text-align: center; }
 .connection-content { width: min(100%, 620px); }
 .connection-symbol { display: grid; width: 53px; height: 53px; place-items: center; margin: 0 auto 26px; border: 1px solid #443425; border-radius: 50%; color: var(--amber); background: #211b17; }
@@ -194,7 +194,7 @@ button.keycap:hover { background: #37312b; border-color: #a47d52; }
   .brand { gap: 7px; }
   .brand strong { font-size: 19px; }
   .brand span { font-size: 11px; }
-  .primary-nav { justify-content: start; gap: 1px; }
+  .primary-nav { flex-wrap: wrap; justify-content: start; gap: 1px; }
   .secondary-nav { justify-content: start; }
   .nav-item { gap: 4px; padding-inline: 7px; font-size: 12px; }
   .nav-item svg { width: 14px; }
