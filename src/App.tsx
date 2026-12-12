@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   Activity, ArrowDownToLine, ArrowUpFromLine, Cable, ChevronDown, Command, Fingerprint, Heart,
-  Keyboard, Layers3, LockKeyhole, Mouse, MousePointer2, Search, Settings2, UnlockKeyhole, Unplug, X,
+  Keyboard, Layers3, LockKeyhole, Mouse, MousePointer2, Search, Settings2, UnlockKeyhole, Unplug, X, type LucideIcon,
 } from 'lucide-react'
+import { Tooltip } from 'radix-ui'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -41,6 +42,29 @@ const emptyKeys = Array.from({ length: 60 }, () => 0)
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : 'Something went wrong. Try reconnecting the keyboard.'
+}
+
+function HeaderAction({ icon: Icon, label, disabled, onClick }: {
+  icon: LucideIcon
+  label: string
+  disabled: boolean
+  onClick: () => void
+}) {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>
+        <Button type="button" variant="outline" size="icon-sm" aria-label={label} disabled={disabled} onClick={onClick}>
+          <Icon aria-hidden="true" />
+        </Button>
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content side="bottom" sideOffset={7}
+          className="z-50 rounded-md border border-border bg-popover px-2.5 py-1.5 text-xs font-medium text-popover-foreground shadow-sm">
+          {label}
+        </Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  )
 }
 
 function App() {
@@ -242,10 +266,35 @@ function App() {
   }
 
   const brand = <span className="brand"><strong>MIX</strong><span>Configurator</span></span>
-  const installButton = installIntent && <Button variant="outline" size="sm" disabled={busy || session.kind === 'connecting'}
-    onClick={() => void installApp()}>
-    <ArrowDownToLine />Install app
-  </Button>
+  const headerControls = (
+    <Tooltip.Provider delayDuration={250}>
+      <div className="header-controls">
+        <span className="connection-status" role="status" data-connected={!!device}>
+          <span className="sr-only">{device ? 'Connected' : session.kind === 'connecting' ? 'Connecting' : 'Disconnected'}</span>
+        </span>
+        {device && <>
+          <HeaderAction icon={Unplug} label="Disconnect" disabled={busy}
+            onClick={() => void perform(async () => {
+              await device.close()
+              ++requestId.current
+              setSession({ kind: 'idle' })
+              setDeviceKeys(null)
+              setRestoreFile(null)
+            })} />
+          <HeaderAction icon={unlocked ? UnlockKeyhole : LockKeyhole} disabled={busy}
+            label={unlocked ? 'Lock' : unlocking ? 'Resume unlock' : 'Unlock'} onClick={() => {
+              if (!unlocked) void unlock()
+              else void perform(async () => {
+                await device.lock()
+                setSession({ kind: 'ready', device, lock: await device.getUnlockStatus() })
+              })
+            }} />
+        </>}
+        {installIntent && <HeaderAction icon={ArrowDownToLine} label="Install app"
+          disabled={busy || session.kind === 'connecting'} onClick={() => void installApp()} />}
+      </div>
+    </Tooltip.Provider>
+  )
   const footer = <footer className="site-footer">
     <span>Made with <Heart size={12} role="img" aria-label="love" /> by <a href="https://oscarrc.me/" target="_blank" rel="noopener">Oscar R.C.</a></span>
     <span className="footer-separator" aria-hidden="true" />
@@ -255,7 +304,7 @@ function App() {
 
   if (!device) return (
     <div className="app-shell connection-shell">
-      <header className="site-header"><div className="site-header-inner">{brand}{installButton}</div></header>
+      <header className="site-header"><div className="site-header-inner">{brand}{headerControls}</div></header>
       <main className="connection-screen" aria-busy={session.kind === 'connecting'}>
         <div className="connection-content">
           <div className="connection-symbol" aria-hidden="true"><Cable size={25} strokeWidth={1.5} /></div>
@@ -294,25 +343,7 @@ function App() {
             <Settings2 size={17} />Advanced<ChevronDown size={13} className={showAdvanced ? 'rotate-180' : ''} />
           </button>
           </nav>
-          <div className="header-controls">
-            {installButton}
-            <span className="connection-status"><i />Connected</span>
-            <Button variant="outline" size="sm" disabled={busy} onClick={() => {
-              if (!unlocked) void unlock()
-              else void perform(async () => {
-                await device.lock()
-                setSession({ kind: 'ready', device, lock: await device.getUnlockStatus() })
-              })
-            }}>{unlocked ? <UnlockKeyhole /> : <LockKeyhole />}{unlocked ? 'Lock' : unlocking ? 'Resume unlock' : 'Unlock'}</Button>
-            <Button variant="outline" size="sm" disabled={busy}
-              onClick={() => void perform(async () => {
-                await device.close()
-                ++requestId.current
-                setSession({ kind: 'idle' })
-                setDeviceKeys(null)
-                setRestoreFile(null)
-              })}><Unplug />Disconnect</Button>
-          </div>
+          {headerControls}
         </div>
         {showAdvanced && <nav className="secondary-nav" aria-label="Advanced editors">
           {advanced.map(([id, label]) => (
