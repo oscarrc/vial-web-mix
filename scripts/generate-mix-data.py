@@ -44,7 +44,7 @@ for group, keycodes in groups.items():
         names.update((alias, raw) for alias in key.alias)
         if key.qmk_id.startswith(("AU_", "CLICKY_", "MU_", "HPT_")):
             continue
-        category = "Mouse" if key.qmk_id.startswith(("KC_MS", "KC_BTN", "KC_WH", "QK_MOUSE")) else group
+        category = "Mouse" if key.qmk_id.startswith(("KC_MS_", "KC_BTN", "KC_WH_", "KC_ACL", "QK_MOUSE")) else group
         entries.append(dict(code=raw, id=key.qmk_id, label=key.label.replace("\n", " "),
                             group=category, description=key.tooltip or "", masked=key.masked,
                             feature=key.requires_feature))

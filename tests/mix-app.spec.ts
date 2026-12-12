@@ -290,6 +290,32 @@ test('stock MIX retains Vial keymaps and describes unavailable Trackpad settings
   await expect(page.getByRole('heading', { name: 'MIX Enhanced firmware required' })).toBeVisible()
 })
 
+test('keycode categories group related actions and keep them assignable', async ({ page }, testInfo) => {
+  await installKeyboard(page, 'enhanced')
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Connect keyboard' }).click()
+  await page.getByRole('button', { name: 'Layers', exact: true }).click()
+  const momentary = page.getByRole('region', { name: 'Momentary', exact: true })
+  await expect(momentary.getByRole('button')).toHaveCount(16)
+  await expect(page.getByRole('region', { name: 'Tap key, hold layer' }).getByRole('button')).toHaveCount(16)
+  await momentary.getByRole('button', { name: '7 MO(7)' }).click()
+  await expect(page.getByLabel('QMK keycode')).toHaveValue('MO(7)')
+  await page.locator('.palette').screenshot({ path: testInfo.outputPath('grouped-layers.png') })
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Modifiers', exact: true }).click()
+  await expect(page.getByRole('region', { name: 'Mod-tap' }).getByRole('button', { name: 'Right Ctrl RCTL_T(kc)' })).toBeVisible()
+  await page.locator('.palette').screenshot({ path: testInfo.outputPath('grouped-modifiers-mobile.png') })
+  await page.getByRole('button', { name: 'Mouse', exact: true }).click()
+  await expect(page.getByRole('region', { name: 'Pointer acceleration' }).getByRole('button', { name: /KC_ACL0/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Media', exact: true }).click()
+  await expect(page.getByRole('region', { name: 'Playback and volume' }).getByRole('button', { name: /KC_MSEL/ })).toBeVisible()
+  await page.getByRole('textbox', { name: 'Search keycodes' }).fill('wheel up')
+  await page.getByRole('region', { name: 'Wheel', exact: true }).getByRole('button', { name: /KC_WH_U/ }).click()
+  await expect(page.getByLabel('QMK keycode')).toHaveValue('KC_WH_U')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
+
 test('waiting screen and connected workspace fit a narrow screen', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await installKeyboard(page, 'enhanced')

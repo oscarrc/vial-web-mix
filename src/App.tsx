@@ -7,10 +7,11 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { MatrixBoard, type KeySelection } from '@/components/keyboard-board'
-import { BasicKeyboard, PaletteKey } from '@/components/basic-keyboard'
+import { BasicKeyboard } from '@/components/basic-keyboard'
+import { KeycodeGroups } from '@/components/keycode-groups'
 import { KeycodeEditor } from '@/components/keycode-editor'
 import { assignmentRequiresUnlock, connectMix, type UnlockStatus, type VialDevice } from '@/lib/vial'
-import { availableKeycodes, displayBinding, formatKeycode, labelKeycode, parseKeycode, type KeycodeOption } from '@/lib/keycodes'
+import { availableKeycodes, displayBinding, formatKeycode, keycodeCategories, labelKeycode, parseKeycode, type KeycodeCategory, type KeycodeOption } from '@/lib/keycodes'
 import layout from '@/data/mix-layout.json'
 import type { AdvancedTab } from '@/lib/vial-advanced'
 
@@ -36,9 +37,6 @@ const advanced: [AdvancedTab, string][] = [
 const layerNames = ['Base', 'Function', 'Symbols', 'System']
 const emptyKeys = Array.from({ length: 60 }, () => 0)
 
-const categories = ['Basic', 'Layers', 'Modifiers', 'Mouse', 'Media', 'Macros', 'MIX', 'Actions'] as const
-type Category = typeof categories[number]
-
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : 'Something went wrong. Try reconnecting the keyboard.'
 }
@@ -49,7 +47,7 @@ function App() {
   const [showAdvanced, setShowAdvanced] = useState(false)
   const [layer, setLayer] = useState(0)
   const [selection, setSelection] = useState<KeySelection>({ kind: 'key', row: 0, column: 0 })
-  const [category, setCategory] = useState<Category>('Basic')
+  const [category, setCategory] = useState<KeycodeCategory>('Basic')
   const [query, setQuery] = useState('')
   const [draft, setDraft] = useState<string | null>(null)
   const [message, setMessage] = useState('')
@@ -247,8 +245,6 @@ function App() {
 
   const search = query.trim().toLowerCase()
   const options = availableKeycodes(device.info)
-  const palette = options.filter((option) => search ? `${option.label} ${option.id} ${option.description}`.toLowerCase().includes(search)
-    : option.group === category)
   const assigned = displayBinding(code, displayCode)
   const pickKeycode = (option: KeycodeOption) => setDraft(option.masked
     ? option.id.replace('(kc)', '(' + formatKeycode((code & 0xff) > 1 ? code & 0xff : 4) + ')') : option.id)
@@ -370,15 +366,14 @@ function App() {
                   <div className="search-field"><Search size={16} /><Input aria-label="Search keycodes" placeholder="Search keycodes" value={query} onChange={(event) => setQuery(event.target.value)} /></div>
                 </div>
                 <div className="category-picker" aria-label="Keycode categories">
-                  {categories.map((name) => <button type="button" key={name}
+                  {keycodeCategories.map((name) => <button type="button" key={name}
                     aria-pressed={!search && category === name}
                     className={!search && category === name ? 'category-active' : ''}
                     onClick={() => { setCategory(name); setQuery('') }}>{name}</button>)}
                 </div>
-                {!search && category === 'Basic' ? <BasicKeyboard options={palette} disabled={busy || !current} onPick={pickKeycode} /> :
-                  <div className="palette-grid">{palette.map((option) => <PaletteKey key={option.id} option={option}
-                    disabled={busy || !current} onPick={pickKeycode} />)}</div>}
-                {!palette.length && <p className="palette-empty">No keycodes match this search.</p>}
+                {!search && category === 'Basic' ? <BasicKeyboard options={options.filter((option) => option.group === 'Basic')}
+                  disabled={busy || !current} onPick={pickKeycode} /> : <KeycodeGroups options={options} category={category}
+                  search={search} disabled={busy || !current} onPick={pickKeycode} />}
               </section>
             </>
           )}

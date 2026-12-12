@@ -3,6 +3,8 @@ import source from '@/data/keycodes.json'
 import type { DeviceInfo } from './vial'
 
 export type KeycodeOption = (typeof source.keys)[number]
+export const keycodeCategories = ['Basic', 'Layers', 'Modifiers', 'Mouse', 'Media', 'Macros', 'MIX', 'Actions'] as const
+export type KeycodeCategory = typeof keycodeCategories[number]
 export const keycodeOptions = source.keys
 const words = new Map(Object.entries(source.names).map(([name, value]) => [name.toUpperCase(), value]))
 const unary = new Map(Object.entries(source.unary))

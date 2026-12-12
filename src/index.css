@@ -150,7 +150,22 @@ button.keycap:hover { background: #37312b; border-color: #a47d52; }
 .category-picker button.category-active { background: var(--amber-surface); color: var(--amber); }
 .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 5px; max-height: 218px; overflow: auto; align-content: start; }
 .palette-grid button { min-height: 34px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 3px; background: #1b1a19; color: #e1dbd3; overflow-wrap: anywhere; line-height: 1.15; font-size: 11px; font-weight: 700; }
-.palette-grid button:hover { background: var(--amber-surface); color: var(--amber); border-color: #775436; }
+.palette-grid button:hover:not(:disabled) { background: var(--amber-surface); color: var(--amber); border-color: #775436; }
+.keycode-group { display: grid; grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); align-items: start; gap: 8px 18px; border-top: 1px solid var(--line); padding-block: 12px; }
+.keycode-group:last-child { padding-bottom: 0; }
+.keycode-group h3 { margin-top: 8px; color: var(--foreground); font-size: 13px; font-weight: 720; line-height: 1.4; }
+.keycode-group .palette-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); max-height: none; overflow: visible; }
+.keycode-group .palette-grid button { min-height: 36px; padding: 6px 9px; text-align: left; font-size: 12px; line-height: 1.35; }
+.keycode-group .palette-grid button:disabled { opacity: .5; }
+.keycode-group .layer-keycodes { grid-template-columns: repeat(16, minmax(0, 1fr)); max-width: 46rem; }
+.keycode-group .layer-keycodes button { padding-inline: 0; text-align: center; font-family: var(--font-mono); font-weight: 400; }
+
+@media (max-width: 860px) {
+  .keycode-group { grid-template-columns: minmax(0, 1fr); }
+  .keycode-group h3 { margin-top: 0; }
+  .keycode-group .layer-keycodes { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 24rem; }
+}
+
 .palette-empty { font-size: 13px; padding: 8px 0; }
 .tester .board-viewport { margin-top: 12px; }
 .tester .keyplane { max-width: 910px; margin-inline: auto; }

@@ -33,8 +33,10 @@ export function PaletteKey({ option, disabled, onPick, caption }: {
   caption?: string
 }) {
   const label = option.code === 0 ? 'No key' : option.code === 1 ? 'Transparent' : option.label
-  return <button type="button" title={option.description || option.id} aria-label={`${label} ${option.id}`}
-    disabled={disabled} onClick={() => onPick(option)}>{caption ?? label}</button>
+  const text = caption ?? label
+  return <button type="button" title={option.description ? `${option.id} · ${option.description}` : option.id}
+    aria-label={text === option.id ? text : `${text} ${option.id}`}
+    disabled={disabled} onClick={() => onPick(option)}>{text}</button>
 }
 
 export function BasicKeyboard({ options, disabled, onPick }: {
